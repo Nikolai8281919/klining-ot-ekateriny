@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Клининг от Екатерины">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Клининг от Екатерины — уборка в Москве и области</title>
+<title>Клининг от Екатерины — уборка в Красногорске</title>
 <style>
 :root{--ac:#2563eb;--acs:rgba(37,99,235,.18);--acx:#fff;--bg:#0b0f17;--bgo:rgba(11,15,23,.88);--card:#151b27;--tx:#eef1f6;--mut:#98a2b3;--bd:#262d3b;--ok:#4ade80;--wn:#fbbf24;--er:#f87171;
 --st1:#1b2740;--st2:#121a2d;--sh:0 8px 28px rgba(0,0,0,.35);--r:24px;color-scheme:dark}
@@ -149,7 +149,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
  <h2 id="how">Как это работает</h2>
  <div class="how"><div class="c"><span class="e">🧹</span>Вид уборки</div><div class="c"><span class="e">🏷️</span>Цена заранее</div><div class="c"><span class="e">📍</span>Фото и адрес</div><div class="c"><span class="e">📥</span>Заявка в кабинет</div></div>
  <h2 id="prices-h">Каталог и цены</h2>
- <div class="c"><p style="margin:0 0 12px">Квартиры, дома, уборка после ремонта и мытьё окон: все цены в одном месте.</p><button class="btn" data-go="services">Открыть каталог →</button></div>
+ <div class="c"><p style="margin:0 0 12px">Поддерживающая, генеральная и уборка после ремонта: все цены в одном месте.</p><button class="btn" data-go="services">Открыть каталог →</button></div>
  <h2 id="zone">Зона работы</h2>
  <div class="c"><h3 id="area"></h3><p style="margin:0" id="hours"></p><a class="btn s hid" id="callBtn" style="margin-top:10px"></a></div>
 </section>
@@ -187,7 +187,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
   <p class="err" id="err"></p><button class="btn" id="send">Отправить заявку</button></div>
 </section>
 
-<section id="p-services" class="hid"><button class="back" data-go="home">◂ На главную</button><h1 style="margin-top:2px">Услуги</h1><p class="sub">Уборка квартир и домов в Москве и области. Выберите вид уборки и посчитайте стоимость. Точную цену подтвердим по телефону.</p>
+<section id="p-services" class="hid"><button class="back" data-go="home">◂ На главную</button><h1 style="margin-top:2px">Услуги</h1><p class="sub">Уборка квартир в Красногорске и рядом. Выберите вид уборки и посчитайте стоимость. Точную цену подтвердим по телефону.</p>
  <div class="sfacts" id="sfacts"></div>
  <div class="svc" id="svc"></div>
  <h2>От расчёта до уборки</h2><div class="c"><div class="step"><i>1</i><p>Выберите вид уборки и площадь, стоимость посчитается на сайте.</p></div><div class="step"><i>2</i><p>Оставьте заявку: адрес, удобное время, фото по желанию.</p></div><div class="step"><i>3</i><p>Екатерина перезвонит, уточнит цену и согласует время.</p></div><div class="step"><i>4</i><p>Екатерина приезжает и убирает, вы принимаете работу.</p></div></div>
@@ -246,16 +246,13 @@ var ICON={sofa:"🧽",chair:"✨",stool:"🪟",mat:"🧱",rug:"🧶",other:"🏗
 var KINDS={friendly:"Дружелюбный",sleepy:"Сонный диван",funny:"Озорной диван",plain:"Мебель без лица и рук"};
 var CHCOL=["#4c5058","#b9bec8","#cdbba8","#9fb3cc","#a9c6b2","#d6b3c0"];
 var ACC=["#2563eb","#8b5cf6","#2f9e7a","#f97316","#db2777","#1e2f4d"];
-var DEF={brand:"Клининг от Екатерины",city:"Москва",phone:"",tagline:"Чистый дом.\nБез ваших хлопот.",
- area:"Москва и Московская область",hours:"Ежедневно с 9:00 до 20:00. Убираю лично, без посредников.",
+var DEF={brand:"Клининг от Екатерины",city:"Красногорск",phone:"",tagline:"Чистый дом.\nБез ваших хлопот.",
+ area:"Красногорск и ближайшие районы",hours:"Ежедневно с 9:00 до 20:00. Убираю лично, без посредников.",
  accent:"#8b5cf6",trip:0,dirty:20,min:5000,out:0,
  items:[{k:"keep",n:"Поддерживающая",shape:"sofa",two:0,s:[["1-комнатная",3600],["2-комнатная",5400],["3-комнатная",6700]]},
   {k:"gen",n:"Генеральная",shape:"chair",two:0,s:[["1-комнатная",8500],["2-комнатная",11500],["3-комнатная",14500]]},
   {k:"flat4",n:"Квартира 4+ комнат",shape:"flat",two:0,m2:[0,0],o:[["Поддерживающая",130],["Генеральная",220]],s:[["м²",0]]},
-  {k:"rem",n:"После ремонта",shape:"mat",two:0,m2:[250,250],mn:9000,s:[["м²",0]]},
-  {k:"house",n:"Дом / коттедж",shape:"house",two:0,m2:[0,0],o:[["Поддерживающая",130],["Генеральная",220],["После ремонта",280]],s:[["м²",0]]},
-  {k:"win",n:"Окна",shape:"stool",two:0,s:[["Стандартная створка",500],["Створка после ремонта",650]]},
-  {k:"big",n:"Большие объекты",shape:"other",two:0,m2:[0,0],o:[["Поддерживающая",130],["Генеральная",220],["После ремонта",280]],s:[["м²",0]]}],
+  {k:"rem",n:"После ремонта",shape:"mat",two:0,m2:[250,250],mn:9000,s:[["м²",0]]},],
  ext:[["Холодильник внутри",1200],["Духовка внутри",1200],["Вытяжка",900],["Люстра (от, за 1 шт.)",500],["Радиатор (от, за 1 шт.)",400],["Мытьё балкона",4000]],
  slots:{from:9,to:20,len:3,days:14,lead:3,crews:1,off:[],closed:[]},
  game:{on:false,disc:5,texts:["Я всё помню. Особенно тот кофе.","Ну вот, уже лучше!","Ещё чуть-чуть — и можно обниматься.","Чисто! Обнимашки!"]},
@@ -337,10 +334,10 @@ var demo={all:function(){return ld("ord",[])},save:function(o){sv("ord",o)}};
 (function seed(){if(SB||demo.all().length)return;var H=36e5,N=Date.now();function t(h){return new Date(N-h*H).toISOString()}
  function L(n,s,q,p,d){return[{n:n,size:s,qty:q,dirty:!!d,price:p}]}
  demo.save([
- {id:"d5",num:5,created_at:t(2),updated_at:t(2),name:"Анна Смирнова",phone:"+7 (903) 111-22-33",address:"Москва, ул. Профсоюзная, 12, кв. 45",wanted:"",item:"Генеральная",size:"40–60 м²",lines:L("Генеральная","40–60 м²",1,9000),extras:[],price:9000,discount:0,comment:"Домофон 45К, звонить за час",status:"new",owner_note:""},
- {id:"d4",num:4,created_at:t(5),updated_at:t(4),name:"Игорь Петров",phone:"+7 (916) 222-33-44",address:"Москва, Ленинский пр-т, 37",wanted:"",item:"После ремонта",size:"60–90 м²",lines:L("После ремонта","60–90 м²",1,17600),extras:[],price:17600,discount:0,comment:"Много строительной пыли",status:"road",owner_note:""},
+ {id:"d5",num:5,created_at:t(2),updated_at:t(2),name:"Анна Смирнова",phone:"+7 (903) 111-22-33",address:"Красногорск, ул. Ленина, 12, кв. 45",wanted:"",item:"Генеральная",size:"40–60 м²",lines:L("Генеральная","40–60 м²",1,9000),extras:[],price:9000,discount:0,comment:"Домофон 45К, звонить за час",status:"new",owner_note:""},
+ {id:"d4",num:4,created_at:t(5),updated_at:t(4),name:"Игорь Петров",phone:"+7 (916) 222-33-44",address:"Красногорск, Павшинский б-р, 37",wanted:"",item:"После ремонта",size:"60–90 м²",lines:L("После ремонта","60–90 м²",1,17600),extras:[],price:17600,discount:0,comment:"Много строительной пыли",status:"road",owner_note:""},
  {id:"d3",num:3,created_at:t(26),updated_at:t(20),name:"Мария Козлова",phone:"+7 (925) 333-44-55",address:"Химки, ул. Московская, 8, кв. 12",wanted:"",item:"Поддерживающая",size:"до 40 м²",lines:L("Поддерживающая","до 40 м²",1,2600),extras:[],price:2600,discount:0,comment:"",status:"done",owner_note:""},
- {id:"d2",num:2,created_at:t(50),updated_at:t(46),name:"Дмитрий Орлов",phone:"+7 (999) 444-55-66",address:"Москва, ул. Новослободская, 24",wanted:"",item:"Поддерживающая",size:"40–60 м²",lines:L("Поддерживающая","40–60 м²",1,4300),extras:[],price:4300,discount:0,comment:"",status:"done",owner_note:""},
+ {id:"d2",num:2,created_at:t(50),updated_at:t(46),name:"Дмитрий Орлов",phone:"+7 (999) 444-55-66",address:"Красногорск, ул. Народного Ополчения, 24",wanted:"",item:"Поддерживающая",size:"40–60 м²",lines:L("Поддерживающая","40–60 м²",1,4300),extras:[],price:4300,discount:0,comment:"",status:"done",owner_note:""},
  {id:"d1",num:1,created_at:t(72),updated_at:t(70),name:"Ольга Белова",phone:"+7 (905) 555-66-77",address:"Мытищи, ул. Мира, 90",wanted:"",item:"Генеральная",size:"до 40 м²",lines:L("Генеральная","до 40 м²",1,5400),extras:[],price:5400,discount:0,comment:"",status:"done",owner_note:""}])})();
 
 function orderLines(o){return(Array.isArray(o.lines)&&o.lines.length)?o.lines:[{n:o.item,size:o.size,qty:1,price:o.price}]}
@@ -755,7 +752,7 @@ function svcRender(){
   +'<button class="btn s" data-k2="'+esc(x.k)+'" style="margin-top:12px">Рассчитать · '+esc(x.n.toLowerCase())+' →</button></div>'}).join("")
   +oth.map(function(x){return'<div class="c"><div class="sch"><div class="sci">'+(ICON[x.shape]||"⋯")+'</div><div class="sct"><b>Большие объекты</b><small>Цена по фото и площади</small></div></div><p style="margin:0 0 4px">Офисы, дома, таунхаусы, кафе, рестораны и объекты после ремонта. Опишите объект, укажите площадь и приложите фото: назовём цену.</p><button class="btn s" data-k2="'+esc(x.k)+'" style="margin-top:8px">Отправить фото →</button></div>'}).join("")
   +(EXT.length?'<div class="c"><div class="sch"><div class="sci">➕</div><div class="sct"><b>Дополнительные услуги</b><small>Добавляются в корзине к любой уборке</small></div></div>'+EXT.map(function(e){return'<div class="vr"><span>'+esc(e[0])+'</span><b>'+rub(e[1])+'</b></div>'}).join("")+'</div>':'');
- $("terms").innerHTML='<div class="sum"><span>Минимальный заказ</span><b>'+(SET.min?rub(SET.min):'Нет')+'</b></div><div class="sum"><span>Выезд'+(SET.out?' по городу':' по Москве и области')+'</span><b>'+(SET.trip?rub(SET.trip):'Бесплатно')+'</b></div>'+(SET.out?'<div class="sum"><span>За пределами города</span><b>+'+rub(SET.out)+'</b></div>':'')+'<div class="sum"><span>Сильные загрязнения</span><b>+'+SET.dirty+'%</b></div><p class="note" style="margin:8px 0 0">'+esc(SET.area)+'. '+esc(SET.hours)+'</p>'}
+ $("terms").innerHTML='<div class="sum"><span>Минимальный заказ</span><b>'+(SET.min?rub(SET.min):'Нет')+'</b></div><div class="sum"><span>Выезд'+(SET.out?' по городу':' по Красногорску')+'</span><b>'+(SET.trip?rub(SET.trip):'Бесплатно')+'</b></div>'+(SET.out?'<div class="sum"><span>За пределами города</span><b>+'+rub(SET.out)+'</b></div>':'')+'<div class="sum"><span>Сильные загрязнения</span><b>+'+SET.dirty+'%</b></div><p class="note" style="margin:8px 0 0">'+esc(SET.area)+'. '+esc(SET.hours)+'</p>'}
 $("svc").onclick=function(e){var b=e.target.closest("[data-k2]");if(b){cur=b.dataset.k2;editIdx=null;go("home")}};
 function ctRender(){[].forEach.call(document.querySelectorAll(".bn2"),function(e){e.textContent=SET.brand});$("cta").textContent=SET.area;
  $("ctb").textContent=SET.phone?"Звоните или оставьте заявку":"Контакты появятся здесь";
